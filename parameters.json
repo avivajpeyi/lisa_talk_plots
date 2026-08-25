@@ -1,0 +1,82 @@
+{
+  "global": {
+    "fps": 25,
+    "font": "Arial",
+    "palette": {
+      "orange": "#F28E2B",
+      "blue": "#4E79A7",
+      "purple": "#6F4E9C",
+      "ink": "#20252B"
+    }
+  },
+  "B1_whitening": {
+    "channel": "X2",
+    "sample_interval_s": 2.0,
+    "samples": 131072,
+    "signal": "linear chirp, 0.8--8 mHz, amplitude 1.9 in correctly whitened units",
+    "correct_psd": "instrument-only noise5a covariance with test-mass ASDs at 4x nominal for the noisy epoch",
+    "wrong_psd": "nominal instrument-only noise5a covariance from a different epoch",
+    "galactic_foreground": false,
+    "spectrogram": "8192 samples per segment, 7936 overlap; shared color scale -8 to 14 dB relative to correctly whitened flat noise",
+    "seed": 20260825
+  },
+  "B2_links_to_matrix": {
+    "links": [12, 21, 23, 32, 31, 13],
+    "channels": ["X", "Y", "Z"]
+  },
+  "A1_orbit": {
+    "duration_s": 15,
+    "mission_span_days": 365.25,
+    "orbit_file": "lisa_data_generation/noise2a/orbits.h5",
+    "display_flex_exaggeration": 8.0,
+    "null_orders": [1, 2, 3]
+  },
+  "A2_asymmetry": {
+    "duration_s": 12,
+    "sweep_up_s": 8,
+    "hold_s": 2,
+    "sweep_down_s": 2,
+    "frequency_hz": [0.0001, 0.12],
+    "states": "six TM and six OMS ASDs linearly interpolated; covariance and coherence recomputed"
+  },
+  "A3_orbit_coherence": {
+    "duration_s": 15,
+    "mission_span_days": 365.25,
+    "orbit_file": "lisa_data_generation/noise2a/orbits.h5",
+    "display_flex_exaggeration": 8.0,
+    "mosa_noise": "realistic noise5a six-MOSA TM and OMS ASDs",
+    "frequency_hz": [0.0001, 0.12],
+    "calculation": "full XYZ covariance recomputed from six directed delays at every frame, then rotated to AET"
+  },
+  "A4_symmetry_breaking": {
+    "duration_s": 16,
+    "control_loop": "ideal -> unequal arms -> unequal arms plus unequal MOSAs -> unequal MOSAs -> ideal",
+    "arm_endpoint": "most unequal snapshot in the ESA orbit archive",
+    "mosa_endpoint": "realistic noise5a six-MOSA TM and OMS ASDs",
+    "display_arm_exaggeration": 6.0,
+    "frequency_hz": [0.0001, 0.12],
+    "scope": "controlled analytic toy; full XYZ covariance and AET rotation recomputed at every frame"
+  },
+  "B4_aet_validity": {
+    "validity_condition": "equal arms and identical MOSA noise",
+    "conclusion": "the fixed AET rotation aligns with the symmetric XYZ noise eigenmodes; breaking symmetry removes the diagonal guarantee"
+  },
+  "B3_time_frequency_gap": {
+    "surface": "analytic simulated S(t,f)",
+    "channel_harmonics": "Digman--Cornish A, 1yr",
+    "frequency_hz": [0.0001, 0.012],
+    "gap_days": [212, 219]
+  },
+  "C1_pspline_explainer": {
+    "duration_s": 8.46,
+    "basis_count": 7,
+    "basis_degree": 3,
+    "basis_type": "standard centred cardinal cubic",
+    "basis_peak": 0.6666666666666666,
+    "initial_weights": [0.42, 0.42, 0.42, 0.42, 0.42, 0.42, 0.42],
+    "target_weights": [0.34, 0.70, 1.08, 0.76, 1.24, 0.72, 0.38],
+    "weight_animation": "left-to-right fit, hold, then right-to-left return to the exact initial state for looping",
+    "target": "constructed exactly from the displayed basis and target weights",
+    "scope": "conceptual representation and recovery explainer; not a fit to data"
+  }
+}
