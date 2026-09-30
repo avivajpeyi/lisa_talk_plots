@@ -110,3 +110,4 @@ sweep restores the exact initial state so repeated playback is continuous. The
 dashed target is constructed from the same seven basis functions, so exact
 recovery is true by construction; it does not depict an inferred posterior or
 a fit to data.
+# lisa_talk_plots
