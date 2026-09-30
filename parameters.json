@@ -78,5 +78,14 @@
     "weight_animation": "left-to-right fit, hold, then right-to-left return to the exact initial state for looping",
     "target": "constructed exactly from the displayed basis and target weights",
     "scope": "conceptual representation and recovery explainer; not a fit to data"
+  },
+  "E1_rjmcmc_birth_death": {
+    "duration_s": 14,
+    "fps": 25,
+    "seed": 20260904,
+    "states": "one-source model -> birth proposal -> two-source model -> death proposal -> one-source model",
+    "visual": "two nearby slowly modulated narrow-band tracks and the residual under the current model",
+    "acceptance_caption": "fit, prior, proposal terms and Jacobian",
+    "scope": "conceptual RJMCMC illustration; not a LISA response simulation or source-recovery result"
   }
 }

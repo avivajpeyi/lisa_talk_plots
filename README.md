@@ -1,6 +1,6 @@
 # Conference-talk visual assets
 
- Eleven slide-scale assets for the 15-minute multivariate LISA spectral-matrix talk.
+Twelve slide-scale assets for the 15-minute multivariate LISA spectral-matrix talk.
 The PNGs are 300 dpi for static figures and high-resolution fallbacks for the
 animations. The original MP4 assets are silent H.264 at 25 fps; `C1` is 30
 fps. GIFs loop forever.
@@ -20,6 +20,7 @@ fps. GIFs loop forever.
 | C1 | P-spline basis explainer | `C1_pspline_explainer.{mp4,gif,png}` | Minimal white-slide Manim animation in the visual style of the supplied basis figure. It opens directly on the fitting view: seven colour-matched weights move left-to-right until the black weighted sum recovers the constructed grey target, then return right-to-left to the exact initial state for seamless looping. The standard cardinal cubic bases retain their natural peak of 2/3. |
 | D1 | results | `D1_noise4a_relative_error.{pdf,png}` | RISE versus the 1-, 6-, and 12-month observation durations for H0, H1, and H2 on the symmetric `noise4a` dataset. |
 | D2 | results | `D2_noise5a_relative_error.{pdf,png}` | RISE versus the same observation durations for H0, H1, and H2 on the asymmetric `noise5a` dataset, with the 30x H0-to-H2 error reduction at 1 month highlighted. D1 and D2 use the same logarithmic percentage scale for direct comparison. |
+| E1 | transition into LISA/GBs | `E1_rjmcmc_birth_death.{mp4,gif,png}` | Conceptual RJMCMC birth/death loop for two overlapping narrow-band tracks. Adding a second source removes structured residual power and changes the model dimension from one source to two; the matching death move closes the reversible loop. The on-figure footer states that the illustration is not a LISA response simulation or recovery result, and the acceptance caption retains fit, prior, proposal, and Jacobian terms. |
 
 Exact machine-readable settings are in `parameters.json`.
 
@@ -45,7 +46,8 @@ PYTHONPATH=talk_figures/scripts \
 ```
 
 Replace the final script with `make_a1_orbit.py` or
-`make_a2_asymmetry.py` for one animation. Run `qa_assets.py` after manual
+`make_a2_asymmetry.py` for one animation, or `make_e1_rjmcmc_birth_death.py`
+for the trans-dimensional bridge. Run `qa_assets.py` after manual
 changes.
 
 ### P-spline explainer (Manim)

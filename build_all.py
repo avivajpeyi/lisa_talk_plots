@@ -1,4 +1,4 @@
-"""Regenerate all five talk assets from the checked-in scripts."""
+"""Regenerate the Matplotlib-based talk assets from checked-in scripts."""
 
 from __future__ import annotations
 
@@ -25,6 +25,7 @@ def main() -> None:
     run("make_a2_asymmetry.py")
     run("make_a3_orbit_coherence.py")
     run("make_a4_symmetry_breaking.py")
+    run("make_e1_rjmcmc_birth_death.py")
     run("make_b4_aet_validity.py")
     run("qa_assets.py")
 

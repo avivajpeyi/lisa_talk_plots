@@ -25,6 +25,7 @@ ANIMATIONS = {
     "A2_asymmetry": 12.0,
     "A3_orbit_coherence": 15.0,
     "A4_symmetry_breaking": 16.0,
+    "E1_rjmcmc_birth_death": 14.0,
 }
 
 
