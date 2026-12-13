@@ -7,15 +7,18 @@ import shutil
 import subprocess
 import sys
 
+from render_openers import OPENERS, render_opener
+
 ROOT = Path(__file__).resolve().parent
 SLIDES = {
+    "BinaryToEarth": ("03", 12), "EarthAndLISA": ("05", 14),
     "Channels": ("06", 6), "SpectralMatrix": ("07", 8),
     "CoarseGraining": ("09", 11), "Cholesky": ("10", 7),
     "BeijingBasis": ("11", 10), "SplinePenalty": ("12", 10),
     "BayesianModel": ("13", 8), "SharedPosterior": ("14", 12),
     "LISAResults": ("18", 7),
 }
-GALLERY = ("Channels", "SpectralMatrix", "CoarseGraining", "SplinePenalty", "BayesianModel", "SharedPosterior")
+GALLERY = ("BinaryToEarth", "EarthAndLISA", "Channels", "SpectralMatrix", "CoarseGraining", "SplinePenalty", "BayesianModel", "SharedPosterior")
 LECTERN = {"CoarseGraining": 9, "BayesianModel": 13, "SharedPosterior": 14}
 SEPARATE_INPUTS = {
     "Cholesky": ("cholesky.png", "5e7f3b7942fcee65d767b3463ca6e2f509fd9f3abaf683aa4e03ffe94edd7928"),
@@ -32,12 +35,16 @@ def render(output, scenes):
             asset = ROOT / "assets" / name
             if not asset.is_file() or hashlib.sha256(asset.read_bytes()).hexdigest() != digest:
                 raise SystemExit(f"{scene} requires the original {name}. See README.md for its SHA-256.")
-    legacy = [scene for scene in scenes if scene not in LECTERN]
+    legacy = [scene for scene in scenes if scene not in LECTERN and scene not in OPENERS]
     if legacy:
         subprocess.run([sys.executable, "-m", "manim", "-qm", "--fps", "24", "--disable_caching",
                         "--media_dir", str(media), str(ROOT / "scenes.py"), *legacy],
                        check=True, cwd=ROOT, env=dict(os.environ, OPENBLAS_NUM_THREADS="1"))
     for scene in scenes:
+        if scene in OPENERS:
+            number, duration = SLIDES[scene]
+            render_opener(scene, media, clips / f"{number}-{scene}.mp4", number, duration)
+            continue
         if scene in LECTERN:
             from lectern import artwork, render as reviewed
 

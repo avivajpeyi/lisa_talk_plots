@@ -9,9 +9,9 @@ python -m pip install -r scripts/nzsa_stationary/requirements.txt
 python scripts/nzsa_stationary/render.py _manim_nzsa
 ```
 
-The command renders the six gallery scenes and writes their normalized H.264 clips under `_manim_nzsa/clips/`. For a single scene, append its class name, for example `SplinePenalty`. The original review used FFmpeg 7.1.6. Font files, encoders and platform versions can affect pixel or container hashes. The [gallery media](../../docs/nzsa/media/) are the actual reviewed exports.
+The command renders the eight gallery scenes and writes their normalized H.264 clips under `_manim_nzsa/clips/`. For a single scene, append its class name, for example `SplinePenalty`. The original review used FFmpeg 7.1.6. Font files, encoders and platform versions can affect pixel or container hashes. The [gallery media](../../docs/nzsa/media/) are the actual reviewed exports.
 
-The reviewed exports for 09, 13 and 14 use the frame functions in `lectern/` and the FFmpeg encoder in the renderer. The Manim scene classes use the same editable frames. The remaining three gallery clips use the original Manim renderer. Slide 09 averages six fine-frequency values per coarse bin. Slide 13 uses a duration-normalised bin mean, weights both likelihood terms by the contributing count, and gives the conditional Gaussian prior for each coefficient vector. Slide 14 initializes NUTS with a draw from the fitted VI guide.
+The reviewed exports for 09, 13 and 14 use the frame functions in `lectern/` and the FFmpeg encoder in the renderer. The Manim scene classes use the same editable frames. The two opener clips are the embedded 720p movies from slides 03 and 05. Their editable scenes use only Manim geometry and fonts. The source renderer recreates the sequence and chapter timing. The remaining three gallery clips use the original Manim renderer. Slide 09 averages six fine-frequency values per coarse bin. Slide 13 uses a duration-normalised bin mean, weights both likelihood terms by the contributing count, and gives the conditional Gaussian prior for each coefficient vector. Slide 14 initializes NUTS with a draw from the fitted VI guide.
 
 ```sh
 (cd scripts/nzsa_stationary && python -m lectern.check_math)

@@ -4,6 +4,8 @@ Avi Vajpeyi, NZSA 2026. Open a clip below or open `docs/nzsa/index.html` in a br
 
 | Slide | Clip | Duration |
 |---|---|---:|
+| 03 | [Gravitational waves reach Earth](media/03-BinaryToEarth.mp4) | 12 s |
+| 05 | [Earth and the LISA constellation](media/05-EarthAndLISA.mp4) | 14 s |
 | 06 | [LISA’s three channels](media/06-Channels.mp4) | 6 s |
 | 07 | [From channels to a spectral matrix](media/07-SpectralMatrix.mp4) | 8 s |
 | 09 | [Coarse-graining the periodogram](media/09-CoarseGraining.mp4) | 11 s |
