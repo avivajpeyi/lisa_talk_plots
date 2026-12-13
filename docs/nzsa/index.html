@@ -26,14 +26,13 @@ a { color: #075f59 } a:focus-visible { outline: 3px solid #2e63a1; outline-offse
 <nav aria-label="Select a clip"><ol>
 <li><a href="media/06-Channels.mp4" data-description="Follow three time traces through the Fourier transform to one shared frequency." aria-current="true"><span class="n">06</span><span class="title">LISA’s three channels</span><small>6 s</small></a></li>
 <li><a href="media/07-SpectralMatrix.mp4" data-description="At one frequency, single-channel powers fill the diagonal and channel pairs fill the off-diagonal."><span class="n">07</span><span class="title">From channels to a spectral matrix</span><small>8 s</small></a></li>
-<li><a href="media/09-CoarseGraining.mp4" data-description="Split the time series, sum across blocks, then pool adjacent frequencies."><span class="n">09</span><span class="title">Coarse-graining the periodogram</span><small>11 s</small></a></li>
+<li><a href="media/09-CoarseGraining.mp4" data-description="Within each of six frequency bands, six block-averaged estimates move to their shared mean."><span class="n">09</span><span class="title">Coarse-graining the periodogram</span><small>11 s</small></a></li>
 <li><a href="media/12-SplinePenalty.mp4" data-description="The same 42 simulated observations stay fixed as the penalty increases."><span class="n">12</span><span class="title">How the curvature penalty smooths a fit</span><small>10 s</small></a></li>
-<li><a href="media/13-BayesianModel.mp4" data-description="Build the posterior from the binned likelihood, spline prior and two levels of hyperpriors."><span class="n">13</span><span class="title">The Bayesian model</span><small>8 s</small></a></li>
-<li><a href="media/14-SharedPosterior.mp4" data-description="Compare a Gaussian guide with one gradient-guided Hamiltonian trajectory and its retained draw."><span class="n">14</span><span class="title">VI and NUTS on shared contours</span><small>12 s</small></a></li>
-<li><a href="media/18-LISAResults.mp4" data-description="Read X-channel power and Y–X coherence for asymmetric instrument noise."><span class="n">18</span><span class="title">LISA power and coherence</span><small>7 s</small></a></li>
+<li><a href="media/13-BayesianModel.mp4" data-description="The Cholesky likelihood and conditional Gaussian weight prior define the posterior. The smoothing parameter has a hierarchical prior."><span class="n">13</span><span class="title">The Bayesian model</span><small>8 s</small></a></li>
+<li><a href="media/14-SharedPosterior.mp4" data-description="On the shared target, variational inference fits a Gaussian guide. A draw from that guide initializes the NUTS trajectories."><span class="n">14</span><span class="title">VI warm-starts NUTS</span><small>12 s</small></a></li>
 </ol></nav>
 </main>
-<footer><p>Figures 1 and 3b by Avi Vajpeyi, Renate Meyer, Patricio Maturana-Russel and Jianan Liu. The clips crop and annotate the original panels. <a href="https://arxiv.org/html/2607.04833v2">Manuscript</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></footer>
+<footer><p><a href="https://arxiv.org/html/2607.04833v2">Manuscript</a> · <a href="https://github.com/nz-gravity/lisa_multivar_logpsplines_study">Paper analysis scripts</a></p></footer>
 <script>
 const player = document.querySelector('#player');
 const links = document.querySelectorAll('nav a');

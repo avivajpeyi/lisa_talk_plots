@@ -9,6 +9,7 @@ from manim import (Scene, ImageMobject, Group, VGroup, VMobject, Dot, Line, Dash
                    Rectangle, RoundedRectangle, FadeIn, FadeOut, Create, Transform,
                    AnimationGroup, ValueTracker, linear, smooth, config)
 import artwork as ar
+from lectern import scenes as revised
 config.background_color='#FFFFFF'
 config.frame_height=8
 config.frame_width=128/9
@@ -97,11 +98,8 @@ class SpectralMatrix(Scene):
         self.play(*[FadeIn(entry(i,j,'#E2F3EF')) for i,j in [(0,2),(2,0),(1,2),(2,1)]],*[FadeOut(r) for r in rings],run_time=.6)
         self.wait(2.85)
 
-class CoarseGraining(Scene):
-    def construct(self):
-        a,b,c=ar.coarse_layers();self.add(pic(a));self.wait(2)
-        self.play(FadeIn(pic(b)),run_time=.65);self.wait(2.1)
-        self.play(FadeIn(pic(c)),run_time=.65);self.wait(5.6)
+class CoarseGraining(revised.CoarseGraining):
+    """Manim entry point for the reviewed CoarseGraining animation."""
 class Cholesky(Scene):
     def construct(self):
         a,b,c=ar.cholesky_layers();self.add(pic(a));self.wait(.9)
@@ -138,30 +136,11 @@ class SplinePenalty(Scene):
         self.add(knob);self.wait(2)
         self.play(v.animate.set_value(1),run_time=4.5,rate_func=smooth);self.wait(3.5)
 
-class BayesianModel(Scene):
-    def construct(self):
-        a,b,c=ar.model_layers();self.add(pic(a));self.wait(1)
-        self.play(FadeIn(pic(b)),run_time=.5);self.wait(1)
-        self.play(FadeIn(pic(c)),run_time=.5);self.wait(5)
+class BayesianModel(revised.CholeskyLikelihood):
+    """Manim entry point for the reviewed BayesianModel animation."""
 
-class SharedPosterior(Scene):
-    def construct(self):
-        a,b,c=ar.sampler_layers()
-        self.add(pic(a));self.wait(.4)
-        self.play(FadeIn(pic(b)),run_time=.85);self.wait(1.75)
-        self.play(FadeIn(pic(c)),run_time=.55)
-        xy=ar.screen(ar.STATES);path=curve(xy[:,0],xy[:,1],'#799CBC',2)
-        points=[bead(x,y,ar.BLUE,3.3) for x,y in xy]
-        self.add(points[0]);self.wait(.25)
-        self.play(Create(path,rate_func=linear),AnimationGroup(*[FadeIn(p) for p in points[1:]],lag_ratio=1),
-                  run_time=4.25,rate_func=linear)
-        stop=text('Stop at a U-turn.',846,493,24,ar.BLUE,True)
-        self.play(FadeIn(stop),run_time=.45)
-        # A single illustrative retained state from the eligible interior, distinct from integrator steps.
-        x,y=xy[len(xy)//2]; mark=Dot(pos(x,y),radius=.105,stroke_width=3,stroke_color=ar.GOLD,fill_opacity=0)
-        retained=text('One retained draw',876,559,24,ar.GOLD,True)
-        self.play(FadeIn(mark),FadeIn(retained),FadeIn(bead(855,570,ar.GOLD,5)),run_time=.55)
-        self.wait(2.95)
+class SharedPosterior(revised.VIWarmStartsNUTS):
+    """Manim entry point for the reviewed SharedPosterior animation."""
 class LISAResults(Scene):
     def construct(self):
         self.add(pic(ar.result_panel()));self.wait(7)

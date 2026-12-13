@@ -9,9 +9,8 @@ Avi Vajpeyi, NZSA 2026. Open a clip below or open `docs/nzsa/index.html` in a br
 | 09 | [Coarse-graining the periodogram](media/09-CoarseGraining.mp4) | 11 s |
 | 12 | [How the curvature penalty smooths a fit](media/12-SplinePenalty.mp4) | 10 s |
 | 13 | [The Bayesian model](media/13-BayesianModel.mp4) | 8 s |
-| 14 | [VI and NUTS on shared contours](media/14-SharedPosterior.mp4) | 12 s |
-| 18 | [LISA power and coherence](media/18-LISAResults.mp4) | 7 s |
+| 14 | [VI warm-starts NUTS](media/14-SharedPosterior.mp4) | 12 s |
 
 The [editable Manim scenes and rendering instructions](../../scripts/nzsa_stationary/) include the source-only Cholesky and Beijing scenes and identify their required inputs.
 
-Slide 09 crops and colours Fig. 1. Slide 18 enlarges two panels and restores the shared frequency labels from Fig. 3b. Both figures are by Avi Vajpeyi, Renate Meyer, Patricio Maturana-Russel and Jianan Liu. [Manuscript](https://arxiv.org/html/2607.04833v2) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Slide 09 pools six neighbouring estimates in each frequency band. Slide 13 shows the conditional spline-weight prior. Slide 14 starts the Hamiltonian sampler from the variational guide. [Manuscript](https://arxiv.org/html/2607.04833v2) · [Paper analysis scripts](https://github.com/nz-gravity/lisa_multivar_logpsplines_study)
