@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NZSA 2026 · Flexible spectral models</title>
+<style>
+* { box-sizing: border-box }
+body { max-width: 72rem; margin: auto; padding: clamp(1rem,4vw,3rem); font: 1rem/1.5 system-ui,sans-serif; color: #132338; background: #fff }
+header { margin-bottom: 2rem } h1 { line-height: 1.13; max-width: 27ch; margin: .35rem 0 }
+h2 { font-size: 1.25rem; margin: .65rem 0 .25rem } p { margin: .25rem 0 .8rem }
+main { display: grid; grid-template-columns: minmax(0,2fr) minmax(16rem,1fr); gap: 2rem; align-items: start }
+video { display: block; width: 100%; aspect-ratio: 16 / 9; background: white; border: 1px solid #cbd8df }
+ol { list-style: none; padding: 0; margin: 0 } li { border-bottom: 1px solid #d9e5ed }
+li a { display: grid; grid-template-columns: 2ch 1fr auto; gap: .8rem; align-items: baseline; padding: .62rem .45rem; text-decoration: none }
+li a[aria-current=true] { background: #e4f3ef; color: #004e45 }
+a { color: #075f59 } a:focus-visible { outline: 3px solid #2e63a1; outline-offset: 1px }
+.n,small,footer { color: #456078 } small { white-space: nowrap } footer { margin-top: 2rem; font-size: .9rem }
+@media(max-width:48rem){main { grid-template-columns: 1fr; gap: .9rem }}
+</style>
+<header><p>NZSA 2026 · Avi Vajpeyi</p><h1>Flexible Spectral Models for Gravitational-Wave Astronomy</h1></header>
+<main>
+<section aria-label="Selected animation">
+<video id="player" controls playsinline preload="none" poster="media/channels.webp" src="media/06-Channels.mp4" aria-label="LISA’s three channels"></video>
+<div aria-live="polite"><h2 id="heading">LISA’s three channels</h2><p id="caption">Follow three time traces through the Fourier transform to one shared frequency.</p></div>
+</section>
+<nav aria-label="Select a clip"><ol>
+<li><a href="media/06-Channels.mp4" data-description="Follow three time traces through the Fourier transform to one shared frequency." aria-current="true"><span class="n">06</span><span class="title">LISA’s three channels</span><small>6 s</small></a></li>
+<li><a href="media/07-SpectralMatrix.mp4" data-description="At one frequency, single-channel powers fill the diagonal and channel pairs fill the off-diagonal."><span class="n">07</span><span class="title">From channels to a spectral matrix</span><small>8 s</small></a></li>
+<li><a href="media/09-CoarseGraining.mp4" data-description="Split the time series, sum across blocks, then pool adjacent frequencies."><span class="n">09</span><span class="title">Coarse-graining the periodogram</span><small>11 s</small></a></li>
+<li><a href="media/12-SplinePenalty.mp4" data-description="The same 42 simulated observations stay fixed as the penalty increases."><span class="n">12</span><span class="title">How the curvature penalty smooths a fit</span><small>10 s</small></a></li>
+<li><a href="media/13-BayesianModel.mp4" data-description="Build the posterior from the binned likelihood, spline prior and two levels of hyperpriors."><span class="n">13</span><span class="title">The Bayesian model</span><small>8 s</small></a></li>
+<li><a href="media/14-SharedPosterior.mp4" data-description="Compare a Gaussian guide with one gradient-guided Hamiltonian trajectory and its retained draw."><span class="n">14</span><span class="title">VI and NUTS on shared contours</span><small>12 s</small></a></li>
+<li><a href="media/18-LISAResults.mp4" data-description="Read X-channel power and Y–X coherence for asymmetric instrument noise."><span class="n">18</span><span class="title">LISA power and coherence</span><small>7 s</small></a></li>
+</ol></nav>
+</main>
+<footer><p>Figures 1 and 3b by Avi Vajpeyi, Renate Meyer, Patricio Maturana-Russel and Jianan Liu. The clips crop and annotate the original panels. <a href="https://arxiv.org/html/2607.04833v2">Manuscript</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></footer>
+<script>
+const player = document.querySelector('#player');
+const links = document.querySelectorAll('nav a');
+for (const link of links) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    for (const other of links) other.removeAttribute('aria-current');
+    link.setAttribute('aria-current','true');
+    const title = link.querySelector('.title').textContent;
+    document.querySelector('#heading').textContent = title;
+    document.querySelector('#caption').textContent = link.dataset.description;
+    player.setAttribute('aria-label',title);
+    player.removeAttribute('poster');
+    player.src = link.href;
+    player.play().catch(() => { player.controls = true; });
+  });
+}
+</script>
+</html>

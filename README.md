@@ -5,6 +5,8 @@ The PNGs are 300 dpi for static figures and high-resolution fallbacks for the
 animations. The original MP4 assets are silent H.264 at 25 fps; `C1` is 30
 fps. GIFs loop forever.
 
+[NZSA 2026 stationary spectral-model animations](docs/nzsa/) · [Editable Manim source](scripts/nzsa_stationary/)
+
 ## Assets
 
 | ID | Slide | Files | What it shows |

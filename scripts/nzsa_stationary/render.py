@@ -1,0 +1,54 @@
+"""Render one or more stationary NZSA slides at the reviewed chapter lengths."""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+SLIDES = {
+    "Channels": ("06", 6), "SpectralMatrix": ("07", 8),
+    "CoarseGraining": ("09", 11), "Cholesky": ("10", 7),
+    "BeijingBasis": ("11", 10), "SplinePenalty": ("12", 10),
+    "BayesianModel": ("13", 8), "SharedPosterior": ("14", 12),
+    "LISAResults": ("18", 7),
+}
+SEPARATE_INPUTS = {
+    "Cholesky": ("cholesky.png", "5e7f3b7942fcee65d767b3463ca6e2f509fd9f3abaf683aa4e03ffe94edd7928"),
+    "BeijingBasis": ("beijing-basis.gif", "2e5062a755eb25e286e9eabe040f5241e45e87d338bc33b6ce49dd342831eb42"),
+}
+
+def render(output, scenes):
+    media = output / "media"
+    clips = output / "clips"
+    clips.mkdir(parents=True, exist_ok=True)
+    for scene in scenes:
+        if scene in SEPARATE_INPUTS:
+            name, digest = SEPARATE_INPUTS[scene]
+            asset = ROOT / "assets" / name
+            if not asset.is_file() or hashlib.sha256(asset.read_bytes()).hexdigest() != digest:
+                raise SystemExit(f"{scene} requires the original {name}. See README.md for its SHA-256.")
+    subprocess.run([sys.executable, "-m", "manim", "-qm", "--fps", "24", "--disable_caching",
+                    "--media_dir", str(media), str(ROOT / "scenes.py"), *scenes],
+                   check=True, cwd=ROOT, env=dict(os.environ, OPENBLAS_NUM_THREADS="1"))
+    for scene in scenes:
+        num, duration = SLIDES[scene]
+        source = media / "videos" / "scenes" / "720p24" / f"{scene}.mp4"
+        target = clips / f"{num}-{scene}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(source),
+                        "-vf", "fps=24,tpad=stop_mode=clone:stop_duration=1,setsar=1",
+                        "-frames:v", str(duration * 24), "-an", "-c:v", "libx264",
+                        "-preset", "fast", "-crf", "17", "-threads", "2", "-g", "48",
+                        "-pix_fmt", "yuv420p", "-video_track_timescale", "90000",
+                        "-movflags", "+faststart", str(target)], check=True)
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("scenes", nargs="*", help=", ".join(SLIDES))
+    args = parser.parse_args()
+    for name in args.scenes:
+        if name not in SLIDES:
+            parser.error(f"Unknown scene: {name}")
+    render(args.output.resolve(), args.scenes or [s for s in SLIDES if s not in SEPARATE_INPUTS])
